@@ -1,0 +1,180 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight Booking System</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f9;
+}
+
+header {
+    background: #0077cc;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #0077cc;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+button:hover {
+    background: #005fa3;
+}
+
+.flight {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+.success {
+    color: green;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>✈️ Flight Ticket Booking System</h1>
+</header>
+
+<div class="container">
+
+    <!-- Search Flights -->
+    <div class="card">
+        <h2>Search Flights</h2>
+        <input type="text" id="from" placeholder="From (City)">
+        <input type="text" id="to" placeholder="To (City)">
+        <input type="date" id="date">
+        <button onclick="searchFlights()">Search Flights</button>
+    </div>
+
+    <!-- Flight Results -->
+    <div class="card" id="results">
+        <h2>Available Flights</h2>
+        <div id="flightList"></div>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="card">
+        <h2>Book Ticket</h2>
+        <input type="text" id="name" placeholder="Passenger Name">
+        <input type="number" id="age" placeholder="Age">
+        <select id="selectedFlight">
+            <option value="">Select Flight</option>
+        </select>
+        <button onclick="bookTicket()">Book Ticket</button>
+        <p id="message"></p>
+    </div>
+
+</div>
+
+<script>
+
+// Dummy flight data
+const flights = [
+    { id: 1, from: "Delhi", to: "Mumbai", time: "10:00 AM", price: 5000 },
+    { id: 2, from: "Delhi", to: "Bangalore", time: "2:00 PM", price: 6500 },
+    { id: 3, from: "Chennai", to: "Hyderabad", time: "6:00 PM", price: 4000 },
+    { id: 4, from: "Mumbai", to: "Goa", time: "9:00 AM", price: 3000 }
+];
+
+// Search Flights
+function searchFlights() {
+    const from = document.getElementById("from").value.toLowerCase();
+    const to = document.getElementById("to").value.toLowerCase();
+    const list = document.getElementById("flightList");
+    const select = document.getElementById("selectedFlight");
+
+    list.innerHTML = "";
+    select.innerHTML = '<option value="">Select Flight</option>';
+
+    const filtered = flights.filter(f =>
+        f.from.toLowerCase().includes(from) &&
+        f.to.toLowerCase().includes(to)
+    );
+
+    if (filtered.length === 0) {
+        list.innerHTML = "<p>No flights found</p>";
+        return;
+    }
+
+    filtered.forEach(f => {
+        list.innerHTML += `
+            <div class="flight">
+                <p><strong>${f.from} → ${f.to}</strong></p>
+                <p>Time: ${f.time}</p>
+                <p>Price: ₹${f.price}</p>
+            </div>
+        `;
+
+        select.innerHTML += `<option value="${f.id}">
+            ${f.from} → ${f.to} (${f.time})
+        </option>`;
+    });
+}
+
+// Book Ticket
+function bookTicket() {
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+    const flightId = document.getElementById("selectedFlight").value;
+    const message = document.getElementById("message");
+
+    if (!name || !age || !flightId) {
+        message.style.color = "red";
+        message.innerText = "Please fill all fields!";
+        return;
+    }
+
+    const flight = flights.find(f => f.id == flightId);
+
+    message.className = "success";
+    message.innerHTML = `
+        Booking Confirmed!<br>
+        Name: ${name}<br>
+        Flight: ${flight.from} → ${flight.to}<br>
+        Time: ${flight.time}<br>
+        Price: ₹${flight.price}
+    `;
+}
+
+</script>
+
+</body>
+</html>
+```
